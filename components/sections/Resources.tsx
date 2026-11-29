@@ -1,97 +1,90 @@
-"use client"
-
 import { Container } from "@/components/ui/container"
-import { motion } from "framer-motion"
-import { ShoppingBag, CheckCircle2 } from "lucide-react"
-import Image from "next/image"
+import { WaitlistForm } from "@/components/sections/WaitlistForm"
 
-const shopHighlights = [
-    "Sistema de Gestión de Clientes (Notion)",
-    "Calendario de Contenidos Estratégico",
-    "Kit de Bienvenida para Clientes",
+const resources = [
+    { name: "Sistema de gestión de clientes", tag: "Notion" },
+    { name: "Calendario de contenidos estratégico" },
+    { name: "Kit de bienvenida para clientes" },
 ]
+
+const previewRows = [
+    { client: "Cliente 01", stage: "Propuesta", next: "Dar seguimiento", tone: "gold" },
+    { client: "Cliente 02", stage: "En curso", next: "Enviar avance", tone: "strong" },
+    { client: "Cliente 03", stage: "Bienvenida", next: "Enviar kit", tone: "soft" },
+    { client: "Cliente 04", stage: "Propuesta", next: "Agendar llamada", tone: "gold" },
+]
+
+const chipTone: Record<string, string> = {
+    gold: "bg-brand-gold text-brand-wine",
+    strong: "bg-heading text-surface",
+    soft: "bg-band text-heading",
+}
 
 export function Resources() {
     return (
-        <section id="recursos" className="bg-brand-light dark:bg-brand-wine py-12 md:py-32 transition-colors duration-500 overflow-hidden">
-            <Container className="grid gap-16 lg:grid-cols-2 items-center">
-                {/* Left Column: Sales Text */}
-                <motion.div
-                    initial={{ opacity: 0, x: -30 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8 }}
-                    className="flex flex-col gap-8"
-                >
-                    <div className="space-y-6">
-                        <span className="text-xs font-bold tracking-[0.3em] text-brand-gold uppercase">
-                            Recursos Digitales
-                        </span>
+        <section id="recursos" className="bg-band py-16 md:py-28">
+            <Container className="lg:px-20 flex flex-wrap gap-x-16 gap-y-10">
+                <div className="lg:w-[200px] lg:shrink-0">
+                    <span className="font-serif text-xl italic text-accent">Recursos</span>
+                </div>
 
-                        <h2 className="font-serif text-3xl md:text-5xl text-brand-dark dark:text-brand-light leading-tight">
-                            Herramientas para crecer <span className="italic text-brand-gold">sin depender</span> de consultoría 1:1.
+                <div data-reveal className="flex min-w-0 flex-[1_1_560px] flex-wrap items-center gap-x-20 gap-y-14">
+                    <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-8">
+                        <h2 className="max-w-[560px] font-serif text-[clamp(2rem,4vw,2.75rem)] font-normal leading-[1.15] tracking-[-0.01em] text-heading">
+                            Mis procesos de agencia, listos para que los uses a tu ritmo.
                         </h2>
-
-                        <p className="font-sans text-lg text-brand-dark/70 dark:text-white/70 max-w-xl leading-relaxed">
-                            He destilado mis procesos de agencia en plantillas de Notion, Checklists y Workshops pre-grabados para que implementes a tu ritmo.
+                        <p className="max-w-[500px] text-lg leading-[1.7] text-muted">
+                            Plantillas de Notion, checklists y talleres grabados para que lo pongas en práctica sin
+                            necesitar una sesión conmigo.
                         </p>
+
+                        <ul className="flex max-w-[500px] flex-col border-b border-rule-strong">
+                            {resources.map((item) => (
+                                <li
+                                    key={item.name}
+                                    className="flex items-baseline justify-between gap-4 border-t border-rule-strong py-4 text-[17px] text-ink"
+                                >
+                                    <span>{item.name}</span>
+                                    {item.tag && <span className="text-sm text-muted">{item.tag}</span>}
+                                </li>
+                            ))}
+                        </ul>
+
+                        <WaitlistForm />
                     </div>
 
-                    <ul className="grid gap-4">
-                        {shopHighlights.map((item, index) => (
-                            <li key={index} className="flex items-center gap-3 text-brand-dark/80 dark:text-white/80">
-                                <CheckCircle2 size={20} className="text-brand-gold flex-shrink-0" />
-                                <span className="font-sans text-sm md:text-base">{item}</span>
-                            </li>
-                        ))}
-                    </ul>
-
-                    <motion.button
-                        disabled
-                        className="w-full md:w-fit flex items-center justify-center gap-3 bg-brand-wine/10 dark:bg-brand-gold/20 text-brand-wine/40 dark:text-brand-wine/50 px-8 py-4 rounded-full font-bold tracking-widest uppercase text-xs transition-all duration-300 cursor-not-allowed border border-brand-wine/10 dark:border-brand-gold/10"
-                    >
-                        <ShoppingBag size={18} />
-                        <span>Próximamente</span>
-                    </motion.button>
-                </motion.div>
-
-                {/* Right Column: Visual Hero (Product Card) */}
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.9, rotate: -2 }}
-                    whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1, ease: "easeOut" }}
-                    className="relative"
-                >
-                    <div className="relative aspect-[4/5] sm:aspect-square md:aspect-[4/3] lg:aspect-square w-full rounded-3xl overflow-hidden shadow-2xl">
-                        {/* Imagen de Stock Editorial (Desk/Planning) */}
-                        <Image
-                            src="/4.png"
-                            alt="Espacio de trabajo premium con planificador y café, representando recursos digitales"
-                            fill
-                            className="object-cover"
-                            priority
-                        />
-
-                        {/* Overlay Sutil para Integración de Color */}
-                        <div className="absolute inset-0 bg-brand-wine/20 dark:bg-brand-wine/40 mix-blend-multiply pointer-events-none" />
-
-                        {/* Overlay de Texto (Opcional, para reforzar) */}
-                        <div className="absolute inset-0 flex flex-col justify-end p-8 bg-gradient-to-t from-brand-wine/80 via-brand-wine/20 to-transparent">
-                            <span className="text-brand-gold text-sm tracking-widest uppercase mb-2 font-bold">
-                                Exclusivo
-                            </span>
-                            <h3 className="text-brand-light font-serif text-2xl lg:text-3xl font-bold leading-tight">
-                                Plantillas de Alto Impacto
-                            </h3>
+                    <figure className="flex min-w-0 flex-[0_1_440px] flex-col gap-6">
+                        <div className="relative w-full" aria-hidden="true">
+                            <div className="absolute -bottom-3 -right-3 left-3 top-3 border sm:-bottom-5 sm:-right-5 sm:left-5 sm:top-5 border-rule bg-card" />
+                            <div className="relative flex flex-col gap-6 border border-rule-strong bg-card p-5 sm:p-7">
+                                <span className="font-serif text-xl text-heading">Sistema de gestión de clientes</span>
+                                <div className="flex flex-col text-sm text-ink">
+                                    <div className="flex gap-3 border-b border-rule-strong py-2.5 text-xs font-bold text-muted">
+                                        <span className="min-w-0 flex-1">Cliente</span>
+                                        <span className="min-w-0 flex-1">Etapa</span>
+                                        <span className="min-w-0 flex-1">Siguiente paso</span>
+                                    </div>
+                                    {previewRows.map((row, i) => (
+                                        <div
+                                            key={row.client}
+                                            className={`flex items-center gap-3 py-3.5 ${i < previewRows.length - 1 ? "border-b border-rule" : ""}`}
+                                        >
+                                            <span className="min-w-0 flex-1">{row.client}</span>
+                                            <span className="min-w-0 flex-1">
+                                                <span className={`px-2.5 py-[3px] text-xs ${chipTone[row.tone]}`}>{row.stage}</span>
+                                            </span>
+                                            <span className="min-w-0 flex-1">{row.next}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
                         </div>
-                    </div>
-
-                    {/* Background decorative blob */}
-                    <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-brand-gold/5 rounded-full blur-[120px] pointer-events-none" />
-                </motion.div>
+                        <figcaption className="mt-5 text-sm text-muted">
+                            Vista previa ilustrativa de la plantilla.
+                        </figcaption>
+                    </figure>
+                </div>
             </Container>
-
         </section>
     )
 }

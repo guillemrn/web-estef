@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Libre_Baskerville, Lato } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { RevealObserver } from "@/components/ui/reveal-observer";
 import { Analytics } from "@vercel/analytics/next"
 
 // Configuración Serif (Para Títulos con clase)
@@ -81,7 +82,7 @@ export default function RootLayout({
   return (
     <html lang="es" suppressHydrationWarning>
       <body
-        className={`${lato.variable} ${libreBaskerville.variable} font-sans antialiased bg-brand-light text-brand-dark dark:bg-brand-wine dark:text-brand-light transition-colors duration-300`}
+        className={`${lato.variable} ${libreBaskerville.variable} font-sans antialiased bg-surface text-ink transition-colors duration-300`}
       >
         <ThemeProvider
           attribute="class"
@@ -89,6 +90,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <RevealObserver />
           {children}
           <Analytics />
         </ThemeProvider>

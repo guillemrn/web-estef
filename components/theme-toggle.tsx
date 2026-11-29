@@ -5,13 +5,14 @@ import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 
 export function ThemeToggle() {
-    const { setTheme, theme } = useTheme()
+    const { setTheme, resolvedTheme } = useTheme()
 
     return (
         <button
-            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-brand-dark/10 bg-transparent text-brand-dark transition-colors hover:bg-brand-dark/5 dark:border-brand-champagne/10 dark:text-brand-champagne dark:hover:bg-brand-champagne/10"
-            aria-label="Toggle theme"
+            type="button"
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+            className="relative flex h-11 w-11 items-center justify-center rounded-full border border-rule-strong bg-transparent text-heading transition-colors hover:bg-band"
+            aria-label="Cambiar entre modo claro y oscuro"
         >
             <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
             <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />

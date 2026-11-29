@@ -20,9 +20,21 @@ const config: Config = {
           gold: "#F2D9A0",
           dark: "#201500",
           champagne: "#F2E5C6",
+          sand: "#E6D8BA",
         },
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        // Semánticos: cambian solos entre modo claro y oscuro (ver globals.css)
+        surface: "var(--bg)",
+        band: "var(--band)",
+        strong: "var(--strong)",
+        card: "var(--card)",
+        ink: "var(--ink)",
+        muted: "var(--muted)",
+        heading: "var(--heading)",
+        accent: "var(--accent)",
+        rule: "var(--rule)",
+        "rule-strong": "var(--rule-strong)",
+        background: "var(--bg)",
+        foreground: "var(--ink)",
       },
       typography: {
         DEFAULT: {

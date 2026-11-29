@@ -7,67 +7,73 @@ import { Button } from "@/components/ui/Button"
 
 export function Hero() {
     return (
-        <section className="relative min-h-screen pt-32 pb-12 md:pb-16 overflow-hidden">
-            <Container className="grid gap-12 lg:grid-cols-2 lg:items-center">
-                {/* Text Column */}
+        <section id="inicio" className="overflow-x-clip pt-28 pb-16 md:pt-32 md:pb-28">
+            <Container className="lg:px-20 flex flex-wrap items-center gap-x-24 gap-y-12 md:gap-y-16">
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                    className="flex flex-col items-start gap-6"
+                    transition={{ duration: 0.6, ease: "easeOut" }}
+                    className="flex min-w-0 flex-[1_1_520px] flex-col gap-8"
                 >
-                    <div className="rounded-full border border-brand-dark/20 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-dark backdrop-blur-sm dark:border-brand-champagne/20 dark:text-brand-champagne sm:text-xs">
-                        Consultoría Estratégica & Desarrollo Web
+                    <div className="flex items-center gap-4">
+                        <span className="h-px w-10 bg-heading" aria-hidden="true" />
+                        <span className="text-base text-muted">Estrategia de marca y desarrollo web</span>
                     </div>
 
-                    <h1 className="font-serif text-4xl md:text-6xl leading-tight text-brand-wine dark:text-brand-light mb-6">
-                        Marketing con <span className="italic text-brand-gold">alma</span>.
-                        <br />
-                        Estrategia con <span className="italic text-brand-gold">datos</span>.
+                    <h1 className="font-serif font-normal text-[clamp(2.75rem,6vw,5.25rem)] leading-[1.06] tracking-[-0.02em] text-heading">
+                        Marketing con <em>alma</em>. Estrategia con <em>datos</em>.
                     </h1>
 
-                    <p className="max-w-xl font-lato text-base text-brand-dark/80 dark:text-brand-champagne/90 sm:text-lg">
-                        Transformo la visión de emprendedores en negocios digitales rentables. Combino narrativa auténtica con infraestructura web diseñada para vender.
+                    <p className="max-w-[500px] text-xl leading-relaxed text-muted">
+                        Te ayudo a contar bien lo que haces y a tener un sitio que te traiga clientes.
                     </p>
 
-                    <div className="mt-4 flex flex-col sm:flex-row gap-4 w-full">
-                        <Button variant="primary" size="lg" className="w-full sm:w-fit font-bold" href="#contacto">
-                            Agendar Consulta
+                    <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
+                        <Button variant="primary" size="lg" href="#contacto" className="w-full sm:w-auto">
+                            Agenda una sesión
                         </Button>
-                        <Button variant="outline" size="lg" className="w-full sm:w-fit font-bold" href="#sobre-mi">
-                            Conoce mi historia
-                        </Button>
+                        <a
+                            href="#sobre-mi"
+                            className="group text-[17px] font-bold text-heading underline decoration-1 underline-offset-[6px]"
+                        >
+                            Conóceme <span aria-hidden="true" className="inline-block motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1">→</span>
+                        </a>
+                    </div>
+
+                    <div className="mt-6 flex flex-wrap gap-x-10 gap-y-2 border-t border-rule pt-6 text-[15px] text-muted">
+                        <span>
+                            <strong className="text-heading">Más de 8 años</strong> acompañando marcas
+                        </span>
+                        <span>
+                            Trabajo <strong className="text-heading">100% en línea</strong>
+                        </span>
                     </div>
                 </motion.div>
 
-                {/* Image Column */}
                 <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                    className="relative mx-auto w-full max-w-[420px] order-last lg:order-none"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.8, delay: 0.15 }}
+                    className="flex min-w-0 flex-[0_1_440px] flex-col"
                 >
-                    <div className="relative aspect-[3/5] max-w-[420px] overflow-hidden rounded-[40px] border-[6px] border-brand-gold/60 dark:border-brand-gold shadow-2xl">
-                        <Image
-                            src="/estef-hero.png"
-                            alt="Estefanía - Consultoría Estratégica"
-                            fill
-                            className="object-cover"
-                            priority
-                        />
+                    <div className="group relative w-[calc(100%-12px)] sm:w-full">
+                        <div className="absolute -bottom-3 -right-3 left-3 top-3 bg-strong motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:-translate-x-1.5 motion-safe:group-hover:-translate-y-1.5 sm:-bottom-7 sm:-right-7 sm:left-7 sm:top-7" aria-hidden="true" />
+                        <div className="relative aspect-[5/6] w-full overflow-hidden bg-band sm:aspect-[4/5]">
+                            {/* La foto trae las esquinas redondeadas "horneadas": el scale las recorta */}
+                            <Image
+                                src="/estef-hero.png"
+                                alt="Estefanía García sonriendo, sentada con un libro abierto"
+                                fill
+                                priority
+                                sizes="(min-width: 1024px) 440px, 90vw"
+                                className="scale-[1.12] object-cover object-[center_28%]"
+                            />
+                        </div>
                     </div>
-
-                    {/* Floating Quote */}
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.8, delay: 0.6 }}
-                        className="absolute -bottom-4 -left-4 w-fit rounded-2xl bg-[#FDFBF7]/10 p-4 backdrop-blur-2xl border border-white/20 shadow-xl dark:bg-[#3B010B]/20 dark:border-white/10 hidden md:block lg:-left-12"
-                    >
-                        <p className="font-serif text-lg italic leading-relaxed text-brand-dark dark:text-brand-light">
-                            &quot;Tu historia es tu mejor estrategia de venta.&quot;
-                        </p>
-                    </motion.div>
+                    <div className="mt-8 flex flex-col gap-0.5 md:mt-10">
+                        <span className="font-serif text-[17px] italic text-heading">Estefanía García</span>
+                        <span className="text-sm text-muted">Estratega de marketing y desarrolladora web</span>
+                    </div>
                 </motion.div>
             </Container>
         </section>

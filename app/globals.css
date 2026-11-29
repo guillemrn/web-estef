@@ -7,7 +7,88 @@ html {
 }
 
 @layer base {
+  /* Tokens semánticos. Claro: crema + vino. Oscuro: vino de fondo, tinta crema.
+     El dorado (#F2D9A0) solo se usa como relleno o sobre vino; sobre crema el
+     color de acento es un oro más oscuro que sí pasa contraste (6:1). */
+  :root {
+    --bg: #fdfbf7;
+    --band: #f2e5c6;
+    --strong: #3b010b;
+    --card: #fdfbf7;
+    --ink: #201500;
+    --muted: #5e5443;
+    --heading: #3b010b;
+    --accent: #7a5a1e;
+    --rule: rgba(59, 1, 11, 0.18);
+    --rule-strong: rgba(59, 1, 11, 0.3);
+  }
+
+  .dark {
+    --bg: #3b010b;
+    --band: #2a0008;
+    --strong: #1c0004;
+    --card: #4a0a15;
+    --ink: #fdfbf7;
+    --muted: #e6d8ba;
+    --heading: #fdfbf7;
+    --accent: #f2d9a0;
+    --rule: rgba(242, 229, 198, 0.22);
+    --rule-strong: rgba(242, 229, 198, 0.4);
+  }
+
   body {
     @apply antialiased;
+    background-color: var(--bg);
+    color: var(--ink);
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ───── Micro-interacciones ───── */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .fade-up {
+    animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Subrayado que crece desde la izquierda */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1px;
+  padding-bottom: 4px;
+  transition: background-size 0.3s ease;
+}
+.link-underline:hover,
+.link-underline[aria-current="true"] {
+  background-size: 100% 1px;
 }

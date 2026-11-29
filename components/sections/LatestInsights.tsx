@@ -2,12 +2,10 @@ import { Container } from "@/components/ui/container"
 import Image from "next/image"
 import Link from "next/link"
 import { SanityPost } from "@/types/sanity"
-import { MoveRight } from "lucide-react"
 
 import { client } from "@/sanity/lib/client"
 import { urlForImage } from "@/sanity/lib/image"
 
-// Option to revalidate page slightly, caching it normally
 export const revalidate = 60
 
 async function getLatestPosts(): Promise<SanityPost[]> {
@@ -17,88 +15,99 @@ async function getLatestPosts(): Promise<SanityPost[]> {
     slug,
     publishedAt,
     excerpt,
-    mainImage,
-    "category": "Estrategia"
+    mainImage
   }`
     return client.fetch(query)
 }
 
+const fallbackImage =
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop"
+
+function formatDate(date?: string) {
+    if (!date) return "Próximamente"
+    return new Date(date).toLocaleDateString("es-MX", { month: "long", year: "numeric" }).replace(" de ", " ")
+}
+
+function imageFor(post: SanityPost) {
+    return post.mainImage ? urlForImage(post.mainImage).url() : fallbackImage
+}
+
 export async function LatestInsights() {
     const posts = await getLatestPosts()
-
-    const fallbackImage = "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop"
+    const [featured, ...rest] = posts ?? []
 
     return (
-        <section id="insights" className="bg-brand-light dark:bg-brand-wine py-12 md:py-32 transition-colors duration-500 overflow-hidden">
-            <Container>
-                {/* Header */}
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
-                    <div className="space-y-6 max-w-2xl">
-                        <span className="text-xs font-bold tracking-[0.3em] text-brand-gold uppercase">
-                            Insights & Pensamiento
-                        </span>
-                        <h2 className="font-serif text-3xl md:text-5xl lg:text-6xl text-brand-dark dark:text-brand-light leading-tight">
-                            Estrategia, código y <span className="italic text-brand-gold">negocios</span>.
-                        </h2>
-                    </div>
-
-                    <div className="flex-shrink-0">
-                        <Link
-                            href="/blog"
-                            className="group flex items-center gap-3 text-brand-wine dark:text-brand-gold font-bold tracking-widest uppercase text-xs"
-                        >
-                            <span>Leer todos los artículos</span>
-                            <MoveRight className="transition-transform duration-300 group-hover:translate-x-2" size={16} />
-                        </Link>
-                    </div>
+        <section id="blog" className="py-16 md:py-28">
+            <Container className="lg:px-20 flex flex-wrap gap-x-16 gap-y-10">
+                <div className="lg:w-[200px] lg:shrink-0">
+                    <span className="font-serif text-xl italic text-accent">Blog</span>
                 </div>
 
-                {/* Grid */}
-                {posts && posts.length > 0 ? (
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-                        {posts.map((article: SanityPost, index: number) => (
-                            <article key={article._id || index}>
-                                <Link href={`/blog/${article.slug?.current || '#'}`} className="group block space-y-6">
-                                    {/* Image Wrapper */}
-                                    <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-brand-dark/5 dark:border-white/5 shadow-sm">
-                                        <Image
-                                            src={article.mainImage ? urlForImage(article.mainImage).url() : fallbackImage}
-                                            alt={article.mainImage?.alt || article.title}
-                                            fill
-                                            className="object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110"
-                                        />
-                                        {/* Subtle Overlay */}
-                                        <div className="absolute inset-0 bg-brand-wine/5 group-hover:bg-transparent transition-colors duration-300" />
-                                    </div>
+                <div data-reveal className="flex min-w-0 flex-[1_1_560px] flex-col gap-12">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-4">
+                        <h2 className="font-serif text-[clamp(2rem,4vw,3rem)] font-normal leading-[1.15] tracking-[-0.01em] text-heading">
+                            Lo último que he escrito
+                        </h2>
+                        <Link
+                            href="/blog"
+                            className="group text-base font-bold text-heading underline decoration-1 underline-offset-[6px]"
+                        >
+                            Ver todos los artículos <span aria-hidden="true" className="inline-block motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1">→</span>
+                        </Link>
+                    </div>
 
-                                    {/* Content */}
-                                    <div className="space-y-3 px-1">
-                                        <div className="flex items-center gap-2 text-[10px] font-bold tracking-[0.2em] text-brand-wine/50 dark:text-white/40 uppercase">
-                                            <span>
-                                                {article.publishedAt
-                                                    ? new Date(article.publishedAt).toLocaleDateString('es-ES', { month: 'short', year: 'numeric' }).toUpperCase()
-                                                    : 'PRÓXIMAMENTE'
-                                                }
+                    {featured ? (
+                        <>
+                            <Link
+                                href={`/blog/${featured.slug?.current || "#"}`}
+                                className="group flex flex-wrap items-center gap-x-12 gap-y-8"
+                            >
+                                <div className="relative aspect-[16/10] min-w-0 flex-[1_1_360px] overflow-hidden bg-band">
+                                    <Image
+                                        src={imageFor(featured)}
+                                        alt={featured.mainImage?.alt || featured.title}
+                                        fill
+                                        sizes="(min-width: 1024px) 40vw, 90vw"
+                                        className="object-cover"
+                                    />
+                                </div>
+                                <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-4">
+                                    <span className="block text-[15px] text-accent first-letter:uppercase">
+                                        {formatDate(featured.publishedAt)}
+                                    </span>
+                                    <h3 className="font-serif text-[26px] font-normal leading-[1.25] sm:text-[32px] text-heading group-hover:underline decoration-1 underline-offset-4">
+                                        {featured.title}
+                                    </h3>
+                                    {featured.excerpt && (
+                                        <p className="text-[17px] leading-[1.65] text-muted">{featured.excerpt}</p>
+                                    )}
+                                    <span className="text-base font-bold text-heading">Leer artículo <span aria-hidden="true" className="inline-block motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1">→</span></span>
+                                </div>
+                            </Link>
+
+                            {rest.length > 0 && (
+                                <div className="grid gap-x-12 gap-y-10 border-t border-rule pt-10 sm:grid-cols-2">
+                                    {rest.map((post) => (
+                                        <Link
+                                            key={post._id}
+                                            href={`/blog/${post.slug?.current || "#"}`}
+                                            className="group flex flex-col gap-3"
+                                        >
+                                            <span className="block text-sm text-accent first-letter:uppercase">
+                                                {formatDate(post.publishedAt)}
                                             </span>
-                                        </div>
-
-                                        <h3 className="font-serif text-xl md:text-2xl text-brand-wine dark:text-brand-light leading-tight group-hover:text-brand-gold transition-colors duration-300">
-                                            {article.title}
-                                        </h3>
-
-                                        <p className="font-sans text-sm text-brand-dark/60 dark:text-white/60 line-clamp-2 leading-relaxed">
-                                            {article.excerpt}
-                                        </p>
-                                    </div>
-                                </Link>
-                            </article>
-                        ))}
-                    </div>
-                ) : (
-                    <div className="py-12 text-center text-brand-dark/60 dark:text-white/60 font-sans">
-                        <p>No hay artículos publicados aún. Entra al Estudio para crear uno.</p>
-                    </div>
-                )}
+                                            <h3 className="font-serif text-2xl font-normal leading-snug text-heading group-hover:underline decoration-1 underline-offset-4">
+                                                {post.title}
+                                            </h3>
+                                        </Link>
+                                    ))}
+                                </div>
+                            )}
+                        </>
+                    ) : (
+                        <p className="text-lg text-muted">Pronto habrá artículos nuevos por aquí.</p>
+                    )}
+                </div>
             </Container>
         </section>
     )
