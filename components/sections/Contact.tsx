@@ -6,15 +6,7 @@ import { submitContactForm } from "@/app/actions";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-
-const WHATSAPP_URL = `https://wa.me/5213317432164?text=${encodeURIComponent(
-    "Hola Estefanía, vi tu sitio y me gustaría agendar una sesión contigo."
-)}`;
-const CALENDAR_URL = "https://calendar.app.google/Fr9Y8yLNPop24jhP9";
-
-// Cuando Estefanía confirme su tiempo de respuesta, escríbelo aquí
-// (ej. "2 días hábiles") y aparecerá bajo el botón.
-const RESPONSE_TIME = "";
+import type { ContactContent } from "@/sanity/lib/content-defaults";
 
 const projectTypes = [
     { value: "Estrategia", label: "Estrategia" },
@@ -35,7 +27,8 @@ type ContactFormValues = z.infer<typeof ContactFormSchema>;
 const fieldClass =
     "w-full border-0 border-b bg-transparent font-serif text-xl text-brand-light placeholder:text-brand-sand/50 focus:outline-none focus-visible:border-brand-gold transition-colors";
 
-export function Contact() {
+export function Contact({ content }: { content: ContactContent }) {
+    const whatsappUrl = `https://wa.me/${content.whatsappNumber}?text=${encodeURIComponent(content.whatsappMessage)}`;
     const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
     const [firstName, setFirstName] = useState("");
 
@@ -69,35 +62,35 @@ export function Contact() {
         <section id="contacto" className="bg-strong py-16 text-brand-champagne md:py-28">
             <Container className="lg:px-20 flex flex-wrap gap-x-16 gap-y-10">
                 <div className="lg:w-[200px] lg:shrink-0">
-                    <span className="font-serif text-xl italic text-brand-gold">Contacto</span>
+                    <span className="font-serif text-xl italic text-brand-gold">{content.label}</span>
                 </div>
 
                 <div data-reveal className="flex min-w-0 flex-[1_1_560px] flex-wrap items-start gap-x-24 gap-y-16">
                     {/* Canales directos */}
                     <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-8">
                         <h2 className="font-serif text-[clamp(2.25rem,4.5vw,3.5rem)] font-normal leading-[1.1] tracking-[-0.01em] text-brand-light">
-                            Hablemos de tu proyecto.
+                            {content.title}
                         </h2>
                         <p className="max-w-[420px] text-lg leading-relaxed text-brand-sand">
-                            Escríbeme por el canal que prefieras, o cuéntame tu idea en el formulario.
+                            {content.intro}
                         </p>
                         <div className="mt-2 flex max-w-[420px] flex-col border-b border-brand-champagne/30">
                             <a
-                                href={WHATSAPP_URL}
+                                href={whatsappUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="group flex min-h-[64px] items-center justify-between gap-4 border-t border-brand-champagne/30 text-[19px] text-brand-light hover:underline underline-offset-4"
                             >
-                                <span>Escríbeme por WhatsApp</span>
+                                <span>{content.whatsappLabel}</span>
                                 <span className="text-brand-gold motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1.5" aria-hidden="true">→</span>
                             </a>
                             <a
-                                href={CALENDAR_URL}
+                                href={content.calendarUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="group flex min-h-[64px] items-center justify-between gap-4 border-t border-brand-champagne/30 text-[19px] text-brand-light hover:underline underline-offset-4"
                             >
-                                <span>Agenda una sesión</span>
+                                <span>{content.calendarLabel}</span>
                                 <span className="text-brand-gold motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1.5" aria-hidden="true">→</span>
                             </a>
                         </div>
@@ -112,7 +105,7 @@ export function Contact() {
                                 </h3>
                                 <p className="max-w-sm text-lg leading-relaxed text-brand-sand">
                                     Ya tengo tu mensaje
-                                    {RESPONSE_TIME ? ` y te escribo en ${RESPONSE_TIME}.` : " y te escribo pronto."}
+                                    {content.responseTime ? ` y te escribo en ${content.responseTime}.` : " y te escribo pronto."}
                                 </p>
                             </div>
                         ) : (
@@ -205,8 +198,8 @@ export function Contact() {
                                     >
                                         {isSubmitting ? "Enviando…" : "Enviar mensaje"}
                                     </button>
-                                    {RESPONSE_TIME && (
-                                        <p className="mt-4 text-[15px] text-brand-sand">Te respondo en {RESPONSE_TIME}.</p>
+                                    {content.responseTime && (
+                                        <p className="mt-4 text-[15px] text-brand-sand">Te respondo en {content.responseTime}.</p>
                                     )}
                                 </div>
                             </form>
